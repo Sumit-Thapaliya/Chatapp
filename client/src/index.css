@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Premium "Midnight Azure" Theme */
+  --primary: #3b82f6;
+  /* Electric Blue */
+  --primary-dark: #1d4ed8;
+  /* Deep Blue */
+  --primary-glow: rgba(59, 130, 246, 0.4);
+
+  --secondary: #64748b;
+  --accent: #06b6d4;
+  /* Cyan Accent */
+  --error: #ef4444;
+  --success: #10b981;
+
+  /* Light Theme */
+  --bg-main: #f0f4f8;
+  /* Very light blue-grey */
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  /* Slate 800 */
+  --text-muted: #64748b;
+  /* Slate 500 */
+
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: #e2e8f0;
+  /* Slate 200 */
+  --glass-blur: blur(20px);
+
+  --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-deep: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --sidebar-w: 380px;
+
+  /* Dark Theme */
+  --bg-main-dark: #020617;
+  /* Almost Black/Slate */
+  --bg-card-dark: #0f172a;
+  /* Slate 900 */
+  --text-main-dark: #f8fafc;
+  /* Slate 50 */
+  --text-muted-dark: #94a3b8;
+  /* Slate 400 */
+  --glass-bg-dark: rgba(15, 23, 42, 0.85);
+  --glass-border-dark: #1e293b;
+  /* Slate 800 */
+}
+
+[data-theme='dark'] {
+  --bg-main: var(--bg-main-dark);
+  --bg-card: var(--bg-card-dark);
+  --text-main: var(--text-main-dark);
+  --text-muted: var(--text-muted-dark);
+  --glass-bg: var(--glass-bg-dark);
+  --glass-border: var(--glass-border-dark);
+  --primary-glow: rgba(59, 130, 246, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  /* Prevents text selection popups on mobile */
+  touch-action: manipulation;
+  /* Faster response to taps */
+}
+
+input,
+textarea {
+  user-select: text;
+  /* Allow input selection */
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Refined Background */
+.mesh-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.1) 0, transparent 50%);
+  opacity: 1;
+  transition: all 0.5s ease;
+}
+
+[data-theme='dark'] .mesh-bg {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.2) 0, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.1) 0, transparent 50%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

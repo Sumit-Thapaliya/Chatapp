@@ -1,0 +1,9 @@
+{
+  "appId": "com.sumitthapaliya.chatapp",
+  "appName": "Chat App",
+  "webDir": "dist",
+  "server": {
+    "url": "https://chatapp-seven-lemon.vercel.app",
+    "cleartext": true
+  }
+}

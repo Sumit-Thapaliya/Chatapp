@@ -1,0 +1,42 @@
+.chat-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    padding: 16px;
+    gap: 16px;
+    background: var(--bg-main);
+    overflow: hidden;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .chat-container {
+        padding: 0;
+        gap: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        /* Support for dynamic viewport height on mobile */
+        overflow: hidden;
+    }
+
+    /* When a chat is active, show chat window and hide sidebar effectively */
+    .chat-container.chat-active .sidebar {
+        transform: translateX(-100%) !important;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .chat-container.chat-active .chat-window {
+        transform: translateX(0);
+        z-index: 30;
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+    }
+}
